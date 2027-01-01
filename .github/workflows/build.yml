@@ -18,6 +18,8 @@ jobs:
         run: |
           sed -i "/reobfJar/d" build.gradle
           sed -i "s/SoundEvents\.TRIDENT_THUNDER/SoundEvents.TRIDENT_THUNDER.value()/g" src/main/java/com/shadowmaniac/event/ModServerEvents.java
+          sed -i "s/public ShadowManiacMod(FMLJavaModLoadingContext context)/public ShadowManiacMod()/g" src/main/java/com/shadowmaniac/ShadowManiacMod.java
+          sed -i "s/context.getModEventBus()/FMLJavaModLoadingContext.get().getModEventBus()/g" src/main/java/com/shadowmaniac/ShadowManiacMod.java
 
       - uses: actions/setup-java@v4
         with:
