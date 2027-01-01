@@ -14,8 +14,10 @@ jobs:
       - name: Unzip project
         run: unzip -o shadowmaniac-forge-1.21.zip
 
-      - name: Remove legacy reobfJar
-        run: sed -i "/reobfJar/d" build.gradle
+      - name: Fix Forge 1.21 compatibility
+        run: |
+          sed -i "/reobfJar/d" build.gradle
+          sed -i "s/SoundEvents\.TRIDENT_THUNDER/SoundEvents.TRIDENT_THUNDER.value()/g" src/main/java/com/shadowmaniac/event/ModServerEvents.java
 
       - uses: actions/setup-java@v4
         with:
