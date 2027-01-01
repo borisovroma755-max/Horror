@@ -1,4 +1,4 @@
-name: Build Minecraft 1.21 Forge Mod
+name: Build Minecraft 1.21 Forge Mod v2
 
 on:
   push:
@@ -11,15 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unzip project
-        run: unzip -o shadowmaniac-forge-1.21.zip
-
-      - name: Fix Forge 1.21 compatibility
-        run: |
-          sed -i "/reobfJar/d" build.gradle
-          sed -i "s/SoundEvents\.TRIDENT_THUNDER/SoundEvents.TRIDENT_THUNDER.value()/g" src/main/java/com/shadowmaniac/event/ModServerEvents.java
-          sed -i "s/public ShadowManiacMod(FMLJavaModLoadingContext context)/public ShadowManiacMod()/g" src/main/java/com/shadowmaniac/ShadowManiacMod.java
-          sed -i "s/context.getModEventBus()/FMLJavaModLoadingContext.get().getModEventBus()/g" src/main/java/com/shadowmaniac/ShadowManiacMod.java
+      - name: Unzip v2 project
+        run: unzip -o shadowmaniac-forge-1.21-v2.zip
 
       - uses: actions/setup-java@v4
         with:
@@ -35,5 +28,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: shadowmaniac-forge-1.21-jar
+          name: shadowmaniac-forge-1.21-v2-jar
           path: build/libs/*.jar
