@@ -14,6 +14,9 @@ jobs:
       - name: Unzip project
         run: unzip -o shadowmaniac-forge-1.21.zip
 
+      - name: Remove legacy reobfJar
+        run: sed -i "/reobfJar/d" build.gradle
+
       - uses: actions/setup-java@v4
         with:
           java-version: '21'
